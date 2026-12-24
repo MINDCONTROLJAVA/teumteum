@@ -35,4 +35,7 @@
 
 ## 협업 규칙
 
-브랜치, PR, 리뷰 규칙은 팀이 정한 뒤 여기에 적습니다.
+- [CONTRIBUTING.md](CONTRIBUTING.md): 브랜치, 커밋, PR, 리뷰 규칙과 처음 PR 올리는 순서
+- [AGENTS.md](AGENTS.md): AI 코딩 도구와 사람이 함께 지키는 규칙, 제품 원칙
+
+모든 변경은 PR로 올립니다. 브랜치 이름과 PR 제목에 Jira 작업 번호(`SCRUM-번호`)를 넣습니다.
