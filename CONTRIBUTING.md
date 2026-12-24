@@ -4,9 +4,9 @@
 
 ## 한눈에 보기
 
-1. `main`에서 브랜치를 만든다. 이름에 작업 번호를 넣는다.
+1. `main`에서 브랜치를 만들어 GitHub에 올린다. 이름에 작업 번호를 넣는다. Jira 작업이 자동으로 "진행 중"이 된다.
 2. 작업하고 커밋한다.
-3. PR을 올린다. 제목에 작업 번호를 넣는다. Jira 작업이 자동으로 "진행 중"이 된다.
+3. PR을 올린다. 제목에 작업 번호를 넣는다.
 4. 팀원 1명이 승인하면 올린 사람이 병합한다.
 5. 병합되면 Jira 작업이 자동으로 "완료"가 된다.
 
@@ -47,9 +47,9 @@ Jira 상태는 손으로 옮기지 않아도 됩니다. 상태가 바뀔 때마�
 
 - **제목**: `종류: 한 일 (SCRUM-번호)`. 예: `feat: 핑계 입력 화면 추가 (SCRUM-24)`
 - **크기**: 작게 올립니다. 하루나 이틀 분량이 리뷰하기 좋습니다.
-- **일찍 올리기**: 작업을 시작하면 Draft PR로 먼저 올려도 됩니다. Jira에 "진행 중"이 바로 표시됩니다.
+- **브랜치 먼저 올리기**: 브랜치를 만들면 바로 GitHub에 올립니다. 내 컴퓨터에만 있는 브랜치는 Jira가 알 수 없어서 "진행 중"으로 바뀌지 않습니다.
 - **병합 방식**: Squash and merge. PR 하나가 `main`의 커밋 하나가 됩니다.
-- **병합 후**: 브랜치를 지웁니다.
+- **병합 후**: 브랜치는 자동으로 지워집니다.
 
 ### PR 본문
 
@@ -66,7 +66,7 @@ PR을 열면 양식이 나옵니다. 네 가지를 채웁니다.
 
 ### 작업 하나에 PR이 여러 개일 때
 
-첫 PR이 병합되면 Jira 작업이 "완료"로 넘어갑니다. 다음 PR을 올리면 다시 "진행 중"으로 돌아옵니다.
+첫 PR이 병합되면 Jira 작업이 "완료"로 넘어갑니다. 다음 브랜치를 올리면 다시 "진행 중"으로 돌아옵니다.
 
 ## 리뷰
 
@@ -90,10 +90,11 @@ PR을 열면 양식이 나옵니다. 네 가지를 채웁니다.
 git clone https://github.com/MINDCONTROLJAVA/teumteum.git
 cd teumteum
 
-# 2. 최신 main에서 브랜치 만들기
+# 2. 최신 main에서 브랜치를 만들고 바로 올리기 (Jira가 "진행 중"으로 바뀜)
 git switch main
 git pull
 git switch -c feat/SCRUM-24-excuse-input
+git push -u origin feat/SCRUM-24-excuse-input
 
 # 3. 작업한 뒤 커밋하기
 git status
@@ -101,7 +102,7 @@ git add 바꾼_파일
 git commit -m "feat: 핑계 입력 화면 추가"
 
 # 4. 올리기
-git push -u origin feat/SCRUM-24-excuse-input
+git push
 ```
 
 올린 뒤 GitHub 저장소 페이지에 뜨는 **Compare & pull request** 버튼을 눌러 PR을 만듭니다.
